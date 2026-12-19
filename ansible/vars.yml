@@ -1,0 +1,15 @@
+---
+nextcloud_version: "30.0.17"
+nextcloud_archive_url: "https://download.nextcloud.com/server/releases/nextcloud-{{ nextcloud_version }}.tar.bz2"
+nextcloud_archive_path: "/var/cache/nextcloud/nextcloud-{{ nextcloud_version }}.tar.bz2"
+nextcloud_install_dir: /var/www/nextcloud
+nextcloud_data_dir: /var/www/nextcloud-data
+nextcloud_well_known_dir: /var/www/nextcloud-well-known
+nextcloud_database: nextcloud
+nextcloud_database_user: nextcloud
+nextcloud_database_host: "127.0.0.1"
+nextcloud_admin_user: admin
+nextcloud_public_ip: "{{ ansible_host | default(inventory_hostname) }}"
+nextcloud_domain: "{{ lookup('ansible.builtin.env', 'NEXTCLOUD_DOMAIN') }}"
+nextcloud_db_password: "{{ lookup('ansible.builtin.env', 'NEXTCLOUD_DB_PASSWORD') }}"
+nextcloud_admin_password: "{{ lookup('ansible.builtin.env', 'NEXTCLOUD_ADMIN_PASSWORD') }}"
